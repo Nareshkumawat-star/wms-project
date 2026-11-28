@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing & reports
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Production builds
+dist/
+build/
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.sqlite3-journal
+local_settings.py
+db.sqlite3
+
+# Environment & credentials
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
