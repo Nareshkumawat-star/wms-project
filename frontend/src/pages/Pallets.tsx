@@ -260,85 +260,145 @@ export default function Pallets() {
             }
           />
         ) : (
-          <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full min-w-[900px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/40 text-[11px] uppercase tracking-wide text-ink-muted">
-                  <th className="px-4 py-3 font-semibold">Pallet</th>
-                  <th className="px-4 py-3 font-semibold">Barcode</th>
-                  <th className="px-4 py-3 font-semibold">Product</th>
-                  <th className="px-4 py-3 font-semibold">Qty</th>
-                  <th className="px-4 py-3 font-semibold">Location</th>
-                  <th className="px-4 py-3 font-semibold">Loaded</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 text-right font-semibold">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pallets.map((pallet) => (
-                  <tr key={pallet.id} className="border-b border-border/70 last:border-0 hover:bg-muted/30">
-                    <td className="px-4 py-3 font-mono text-xs font-semibold text-ink">
-                      {pallet.pallet_number}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-ink-soft">{pallet.barcode}</td>
-                    <td className="px-4 py-3 text-xs text-ink">{pallet.product_name}</td>
-                    <td className="px-4 py-3 text-xs text-ink-soft">{pallet.quantity}</td>
-                    <td className="px-4 py-3">
+          <>
+            {/* Mobile Card List View (< md) */}
+            <div className="divide-y divide-border/70 md:hidden">
+              {pallets.map((pallet) => (
+                <div key={pallet.id} className="p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-semibold text-ink">{pallet.pallet_number}</span>
                       {pallet.location ? (
                         <Badge variant="outline">{pallet.location}</Badge>
                       ) : (
-                        <span className="text-xs text-ink-muted">—</span>
+                        <span className="text-[11px] text-ink-muted">Unassigned</span>
                       )}
-                    </td>
-                    <td className="px-4 py-3 text-xs text-ink-muted">{formatDate(pallet.loaded_at)}</td>
-                    <td className="px-4 py-3">
-                      <Badge variant={pallet.status === "LOADED" ? "success" : "neutral"}>
-                        {pallet.status === "LOADED" ? "Loaded" : "Unloaded"}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          title="View details"
-                          onClick={() => setDetails(pallet)}
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                        {canOperate &&
-                          (pallet.status === "LOADED" ? (
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              title="Unload pallet"
-                              className="text-amber-600 hover:bg-amber-50"
-                              onClick={() => setUnloadPallet(pallet)}
-                            >
-                              <ArrowUpFromLine className="h-4 w-4" />
-                            </Button>
-                          ) : (
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              title="Load pallet"
-                              className="text-emerald-600 hover:bg-emerald-50"
-                              onClick={() => {
-                                setLoadPallet(pallet);
-                                setLoadLocation("");
-                                setLoadError("");
-                              }}
-                            >
-                              <ArrowDownToLine className="h-4 w-4" />
-                            </Button>
-                          ))}
-                      </div>
-                    </td>
+                    </div>
+                    <Badge variant={pallet.status === "LOADED" ? "success" : "neutral"}>
+                      {pallet.status === "LOADED" ? "Loaded" : "Unloaded"}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-ink-soft">
+                    <span className="font-medium text-ink">{pallet.product_name}</span>
+                    <span>{pallet.quantity} units</span>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-ink-muted pt-1">
+                    <span className="truncate max-w-[140px]">Barcode: {pallet.barcode}</span>
+                    <div className="flex items-center gap-1">
+                      <Button variant="ghost" size="sm" onClick={() => setDetails(pallet)}>
+                        <Eye className="h-3.5 w-3.5" /> Details
+                      </Button>
+                      {canOperate &&
+                        (pallet.status === "LOADED" ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-amber-600 hover:bg-amber-50"
+                            onClick={() => setUnloadPallet(pallet)}
+                          >
+                            <ArrowUpFromLine className="h-3.5 w-3.5" /> Unload
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-emerald-600 hover:bg-emerald-50"
+                            onClick={() => {
+                              setLoadPallet(pallet);
+                              setLoadLocation("");
+                              setLoadError("");
+                            }}
+                          >
+                            <ArrowDownToLine className="h-3.5 w-3.5" /> Load
+                          </Button>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View (>= md) */}
+            <div className="hidden md:block overflow-x-auto scrollbar-thin">
+              <table className="w-full min-w-[750px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-muted/40 text-[11px] uppercase tracking-wide text-ink-muted">
+                    <th className="px-4 py-3 font-semibold">Pallet</th>
+                    <th className="px-4 py-3 font-semibold">Barcode</th>
+                    <th className="px-4 py-3 font-semibold">Product</th>
+                    <th className="px-4 py-3 font-semibold">Qty</th>
+                    <th className="px-4 py-3 font-semibold">Location</th>
+                    <th className="px-4 py-3 font-semibold">Loaded</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 text-right font-semibold">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {pallets.map((pallet) => (
+                    <tr key={pallet.id} className="border-b border-border/70 last:border-0 hover:bg-muted/30">
+                      <td className="px-4 py-3 font-mono text-xs font-semibold text-ink">
+                        {pallet.pallet_number}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-[11px] text-ink-soft">{pallet.barcode}</td>
+                      <td className="px-4 py-3 text-xs text-ink">{pallet.product_name}</td>
+                      <td className="px-4 py-3 text-xs text-ink-soft">{pallet.quantity}</td>
+                      <td className="px-4 py-3">
+                        {pallet.location ? (
+                          <Badge variant="outline">{pallet.location}</Badge>
+                        ) : (
+                          <span className="text-xs text-ink-muted">—</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-xs text-ink-muted">{formatDate(pallet.loaded_at)}</td>
+                      <td className="px-4 py-3">
+                        <Badge variant={pallet.status === "LOADED" ? "success" : "neutral"}>
+                          {pallet.status === "LOADED" ? "Loaded" : "Unloaded"}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            title="View details"
+                            onClick={() => setDetails(pallet)}
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          {canOperate &&
+                            (pallet.status === "LOADED" ? (
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                title="Unload pallet"
+                                className="text-amber-600 hover:bg-amber-50"
+                                onClick={() => setUnloadPallet(pallet)}
+                              >
+                                <ArrowUpFromLine className="h-4 w-4" />
+                              </Button>
+                            ) : (
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                title="Load pallet"
+                                className="text-emerald-600 hover:bg-emerald-50"
+                                onClick={() => {
+                                  setLoadPallet(pallet);
+                                  setLoadLocation("");
+                                  setLoadError("");
+                                }}
+                              >
+                                <ArrowDownToLine className="h-4 w-4" />
+                              </Button>
+                            ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </Card>
 

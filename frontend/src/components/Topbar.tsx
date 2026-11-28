@@ -58,7 +58,7 @@ export function Topbar({
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-surface/90 px-4 backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 sm:gap-3 border-b border-border bg-surface/90 px-3 sm:px-6 backdrop-blur">
       <button
         onClick={onOpenMenu}
         className="rounded-lg p-2 text-ink-soft hover:bg-muted lg:hidden"
@@ -68,8 +68,8 @@ export function Topbar({
       </button>
 
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[15px] font-semibold text-ink">{title}</h1>
-        {subtitle && <p className="truncate text-[11px] text-ink-muted">{subtitle}</p>}
+        <h1 className="truncate text-sm sm:text-[15px] font-semibold text-ink">{title}</h1>
+        {subtitle && <p className="truncate text-[10px] sm:text-[11px] text-ink-muted">{subtitle}</p>}
       </div>
 
       <div ref={menuRef} className="relative flex items-center gap-1.5">

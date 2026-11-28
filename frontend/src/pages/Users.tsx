@@ -392,102 +392,159 @@ export default function Users() {
             }
           />
         ) : (
-          <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/40 text-[11px] uppercase tracking-wide text-ink-muted">
-                  <th className="px-4 py-3 font-semibold">User</th>
-                  <th className="px-4 py-3 font-semibold">Username</th>
-                  <th className="px-4 py-3 font-semibold">Role</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold">Created</th>
-                  <th className="px-4 py-3 text-right font-semibold">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((user) => {
-                  const isSelf = user.id === currentUser?.id;
-                  return (
-                    <tr key={user.id} className="border-b border-border/70 last:border-0 hover:bg-muted/30">
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-[11px] font-semibold text-brand-700">
-                            {initials(user.name)}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-semibold text-ink">
-                              {user.name} {isSelf && <span className="text-ink-muted">(you)</span>}
-                            </p>
-                            <p className="truncate text-[11px] text-ink-muted">{user.email}</p>
-                          </div>
+          <>
+            {/* Mobile User Cards (< md) */}
+            <div className="divide-y divide-border/70 md:hidden">
+              {users.map((user) => {
+                const isSelf = user.id === currentUser?.id;
+                return (
+                  <div key={user.id} className="p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-[11px] font-semibold text-brand-700">
+                          {initials(user.name)}
                         </div>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-xs text-ink-soft">{user.username}</td>
-                      <td className="px-4 py-3"><RoleBadge role={user.role} /></td>
-                      <td className="px-4 py-3"><StatusBadge active={user.is_active} /></td>
-                      <td className="px-4 py-3 text-xs text-ink-muted">{formatDate(user.date_joined)}</td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center justify-end gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            title="Edit user"
-                            onClick={() => {
-                              setEditing(user);
-                              setDialogOpen(true);
-                            }}
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            title="Reset password"
-                            onClick={() => {
-                              setResetUser(user);
-                              setNewPassword("");
-                              setResetError("");
-                            }}
-                          >
-                            <KeyRound className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            title={user.is_active ? "Deactivate access" : "Activate access"}
-                            disabled={isSelf}
-                            onClick={() => {
-                              setConfirmUser(user);
-                              setConfirmAction("toggle");
-                            }}
-                          >
-                            {user.is_active ? (
-                              <ShieldOff className="h-4 w-4" />
-                            ) : (
-                              <UserCheck className="h-4 w-4" />
-                            )}
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            title="Remove access"
-                            className="text-red-600 hover:bg-red-50 hover:text-red-700"
-                            disabled={isSelf}
-                            onClick={() => {
-                              setConfirmUser(user);
-                              setConfirmAction("delete");
-                            }}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-semibold text-ink">
+                            {user.name} {isSelf && <span className="text-ink-muted">(you)</span>}
+                          </p>
+                          <p className="truncate text-[11px] text-ink-muted">{user.email}</p>
                         </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      </div>
+                      <StatusBadge active={user.is_active} />
+                    </div>
+                    <div className="flex items-center justify-between text-xs pt-1">
+                      <div className="flex items-center gap-2">
+                        <RoleBadge role={user.role} />
+                        <span className="font-mono text-[11px] text-ink-muted">@{user.username}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setEditing(user);
+                            setDialogOpen(true);
+                          }}
+                        >
+                          <Pencil className="h-3.5 w-3.5" /> Edit
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setResetUser(user);
+                            setNewPassword("");
+                            setResetError("");
+                          }}
+                        >
+                          <KeyRound className="h-3.5 w-3.5" /> Reset
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View (>= md) */}
+            <div className="hidden md:block overflow-x-auto scrollbar-thin">
+              <table className="w-full min-w-[760px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-muted/40 text-[11px] uppercase tracking-wide text-ink-muted">
+                    <th className="px-4 py-3 font-semibold">User</th>
+                    <th className="px-4 py-3 font-semibold">Username</th>
+                    <th className="px-4 py-3 font-semibold">Role</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Created</th>
+                    <th className="px-4 py-3 text-right font-semibold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {users.map((user) => {
+                    const isSelf = user.id === currentUser?.id;
+                    return (
+                      <tr key={user.id} className="border-b border-border/70 last:border-0 hover:bg-muted/30">
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-[11px] font-semibold text-brand-700">
+                              {initials(user.name)}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-semibold text-ink">
+                                {user.name} {isSelf && <span className="text-ink-muted">(you)</span>}
+                              </p>
+                              <p className="truncate text-[11px] text-ink-muted">{user.email}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs text-ink-soft">{user.username}</td>
+                        <td className="px-4 py-3"><RoleBadge role={user.role} /></td>
+                        <td className="px-4 py-3"><StatusBadge active={user.is_active} /></td>
+                        <td className="px-4 py-3 text-xs text-ink-muted">{formatDate(user.date_joined)}</td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center justify-end gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              title="Edit user"
+                              onClick={() => {
+                                setEditing(user);
+                                setDialogOpen(true);
+                              }}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              title="Reset password"
+                              onClick={() => {
+                                setResetUser(user);
+                                setNewPassword("");
+                                setResetError("");
+                              }}
+                            >
+                              <KeyRound className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              title={user.is_active ? "Deactivate access" : "Activate access"}
+                              disabled={isSelf}
+                              onClick={() => {
+                                setConfirmUser(user);
+                                setConfirmAction("toggle");
+                              }}
+                            >
+                              {user.is_active ? (
+                                <ShieldOff className="h-4 w-4" />
+                              ) : (
+                                <UserCheck className="h-4 w-4" />
+                              )}
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              title="Remove access"
+                              className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                              disabled={isSelf}
+                              onClick={() => {
+                                setConfirmUser(user);
+                                setConfirmAction("delete");
+                              }}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </Card>
 

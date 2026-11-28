@@ -91,11 +91,11 @@ export default function WarehouseMapPage() {
           />
         ) : (
           <div className="overflow-x-auto scrollbar-thin">
-            <div className="min-w-[520px]">
-              <div className="mb-2 grid grid-cols-[28px_repeat(5,1fr)] gap-2 sm:gap-3">
+            <div className="mx-auto w-full max-w-xl min-w-[280px]">
+              <div className="mb-2 grid grid-cols-[22px_repeat(5,1fr)] gap-1.5 sm:grid-cols-[28px_repeat(5,1fr)] sm:gap-3">
                 <div />
                 {COLUMNS.map((column) => (
-                  <div key={column} className="text-center text-[11px] font-semibold text-ink-muted">
+                  <div key={column} className="text-center text-[10px] font-semibold text-ink-muted sm:text-[11px]">
                     {column}
                   </div>
                 ))}
@@ -103,9 +103,9 @@ export default function WarehouseMapPage() {
               {ROWS.map((row) => (
                 <div
                   key={row}
-                  className="mb-2 grid grid-cols-[28px_repeat(5,1fr)] items-center gap-2 sm:gap-3"
+                  className="mb-1.5 grid grid-cols-[22px_repeat(5,1fr)] items-center gap-1.5 sm:mb-2 sm:grid-cols-[28px_repeat(5,1fr)] sm:gap-3"
                 >
-                  <div className="text-center text-[11px] font-semibold text-ink-muted">{row}</div>
+                  <div className="text-center text-[10px] font-semibold text-ink-muted sm:text-[11px]">{row}</div>
                   {COLUMNS.map((column) => {
                     const location = at(column, row);
                     if (!location) {
@@ -120,11 +120,11 @@ export default function WarehouseMapPage() {
                       return (
                         <div
                           key={column}
-                          className="group relative flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-sky-300 bg-sky-50 p-2 text-sky-700"
+                          className="group relative flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-sky-300 bg-sky-50 p-1 text-sky-700 sm:gap-1 sm:p-2"
                         >
-                          <ArrowRightLeft className="h-4 w-4 sm:h-5 sm:w-5" />
-                          <span className="text-[11px] font-semibold">{location.code}</span>
-                          <span className="hidden text-[9px] uppercase tracking-wide sm:block">
+                          <ArrowRightLeft className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
+                          <span className="text-[10px] font-semibold sm:text-[11px]">{location.code}</span>
+                          <span className="hidden text-[9px] uppercase tracking-wide md:block">
                             Transfer
                           </span>
                         </div>
@@ -136,15 +136,15 @@ export default function WarehouseMapPage() {
                         type="button"
                         onClick={() => setSelected(location)}
                         className={cn(
-                          "group relative flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border p-1.5 text-center transition-all",
+                          "group relative flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl border p-1 text-center transition-all sm:gap-1 sm:p-1.5",
                           location.is_occupied
                             ? "border-red-200 bg-red-50 text-red-700 hover:border-red-300 hover:shadow-sm"
                             : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300 hover:shadow-sm",
                         )}
                       >
-                        <Boxes className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        <span className="text-[11px] font-semibold sm:text-xs">{location.code}</span>
-                        <span className="hidden text-[9px] font-medium uppercase tracking-wide opacity-80 sm:block">
+                        <Boxes className="h-3 w-3 sm:h-4 sm:w-4" />
+                        <span className="text-[10px] font-semibold sm:text-xs">{location.code}</span>
+                        <span className="hidden text-[9px] font-medium uppercase tracking-wide opacity-80 md:block">
                           {location.is_occupied ? "Occupied" : "Free"}
                         </span>
                       </button>

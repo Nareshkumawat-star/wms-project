@@ -194,48 +194,77 @@ export default function AuditorDashboard() {
                 icon={<ClipboardCheck className="h-6 w-6" />}
               />
             ) : (
-              <div className="mt-4 overflow-x-auto scrollbar-thin">
-                <table className="w-full min-w-[820px] text-left text-sm">
-                  <thead>
-                    <tr className="border-y border-border bg-muted/40 text-[11px] uppercase tracking-wide text-ink-muted">
-                      <th className="px-5 py-3 font-semibold">Pallet</th>
-                      <th className="px-5 py-3 font-semibold">Product</th>
-                      <th className="px-5 py-3 font-semibold">Quantity</th>
-                      <th className="px-5 py-3 font-semibold">Location</th>
-                      <th className="px-5 py-3 font-semibold">Loaded on</th>
-                      <th className="px-5 py-3 font-semibold">Days stored</th>
-                      <th className="px-5 py-3 font-semibold">Inspection</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {summary.inspections.map((pallet) => {
-                      const days = pallet.days_in_storage ?? 0;
-                      const requiresInspection = days >= 3;
-                      return (
-                        <tr key={pallet.id} className="border-b border-border/70 last:border-0">
-                          <td className="px-5 py-3 font-mono text-xs font-semibold text-ink">
-                            {pallet.pallet_number}
-                          </td>
-                          <td className="px-5 py-3 text-xs text-ink">{pallet.product_name}</td>
-                          <td className="px-5 py-3 text-xs text-ink-soft">{pallet.quantity}</td>
-                          <td className="px-5 py-3">
-                            <Badge variant="outline">{pallet.location}</Badge>
-                          </td>
-                          <td className="px-5 py-3 text-xs text-ink-muted">
-                            {formatDate(pallet.loaded_at)}
-                          </td>
-                          <td className="px-5 py-3 text-xs text-ink-soft">{days} days</td>
-                          <td className="px-5 py-3">
-                            <Badge variant={requiresInspection ? "warning" : "success"}>
-                              {requiresInspection ? "Review required" : "Within limits"}
-                            </Badge>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                {/* Mobile Inspection Cards (< md) */}
+                <div className="divide-y divide-border/70 md:hidden mt-2">
+                  {summary.inspections.map((pallet) => {
+                    const days = pallet.days_in_storage ?? 0;
+                    const requiresInspection = days >= 3;
+                    return (
+                      <div key={pallet.id} className="p-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-semibold text-ink">{pallet.pallet_number}</span>
+                          <Badge variant={requiresInspection ? "warning" : "success"}>
+                            {requiresInspection ? "Review required" : "Within limits"}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-xs text-ink-soft">
+                          <span className="font-medium text-ink">{pallet.product_name}</span>
+                          <Badge variant="outline">{pallet.location}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-ink-muted pt-1">
+                          <span>{pallet.quantity} units · {days} days stored</span>
+                          <span>Loaded {formatDate(pallet.loaded_at)}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Inspection Table (>= md) */}
+                <div className="hidden md:block mt-4 overflow-x-auto scrollbar-thin">
+                  <table className="w-full min-w-[820px] text-left text-sm">
+                    <thead>
+                      <tr className="border-y border-border bg-muted/40 text-[11px] uppercase tracking-wide text-ink-muted">
+                        <th className="px-5 py-3 font-semibold">Pallet</th>
+                        <th className="px-5 py-3 font-semibold">Product</th>
+                        <th className="px-5 py-3 font-semibold">Quantity</th>
+                        <th className="px-5 py-3 font-semibold">Location</th>
+                        <th className="px-5 py-3 font-semibold">Loaded on</th>
+                        <th className="px-5 py-3 font-semibold">Days stored</th>
+                        <th className="px-5 py-3 font-semibold">Inspection</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {summary.inspections.map((pallet) => {
+                        const days = pallet.days_in_storage ?? 0;
+                        const requiresInspection = days >= 3;
+                        return (
+                          <tr key={pallet.id} className="border-b border-border/70 last:border-0">
+                            <td className="px-5 py-3 font-mono text-xs font-semibold text-ink">
+                              {pallet.pallet_number}
+                            </td>
+                            <td className="px-5 py-3 text-xs text-ink">{pallet.product_name}</td>
+                            <td className="px-5 py-3 text-xs text-ink-soft">{pallet.quantity}</td>
+                            <td className="px-5 py-3">
+                              <Badge variant="outline">{pallet.location}</Badge>
+                            </td>
+                            <td className="px-5 py-3 text-xs text-ink-muted">
+                              {formatDate(pallet.loaded_at)}
+                            </td>
+                            <td className="px-5 py-3 text-xs text-ink-soft">{days} days</td>
+                            <td className="px-5 py-3">
+                              <Badge variant={requiresInspection ? "warning" : "success"}>
+                                {requiresInspection ? "Review required" : "Within limits"}
+                              </Badge>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </Card>
         </>
