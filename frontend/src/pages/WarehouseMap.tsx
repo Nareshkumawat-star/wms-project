@@ -136,10 +136,10 @@ export default function WarehouseMapPage() {
                         type="button"
                         onClick={() => setSelected(location)}
                         className={cn(
-                          "group relative flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl border p-1 text-center transition-all sm:gap-1 sm:p-1.5",
+                          "group relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border p-1 text-center transition-all duration-150 active:scale-95 sm:gap-1 sm:p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
                           location.is_occupied
-                            ? "border-red-200 bg-red-50 text-red-700 hover:border-red-300 hover:shadow-sm"
-                            : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300 hover:shadow-sm",
+                            ? "border-red-200 bg-red-50 text-red-700 hover:border-red-300 hover:bg-red-100/60 hover:shadow-sm"
+                            : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300 hover:bg-emerald-100/60 hover:shadow-sm",
                         )}
                       >
                         <Boxes className="h-3 w-3 sm:h-4 sm:w-4" />
