@@ -51,7 +51,7 @@ function PalletRow({ pallet, unloading = false }: { pallet: Pallet; unloading?: 
 }
 
 export default function Overview() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [history, setHistory] = useState<Snapshot[]>([]);
   const [loading, setLoading] = useState(true);
@@ -74,9 +74,11 @@ export default function Overview() {
     }
   }, []);
 
+  // Wait for auth to finish bootstrapping (token read from localStorage)
+  // before firing API calls – prevents spurious 401 errors on first load.
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!authLoading) void load();
+  }, [authLoading, load]);
 
   const chartData = history.map((snapshot) => ({
     day: new Date(snapshot.date).toLocaleDateString("en-GB", { weekday: "short" }),

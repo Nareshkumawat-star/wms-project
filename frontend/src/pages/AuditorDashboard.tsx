@@ -1,5 +1,6 @@
 import { Boxes, ClipboardCheck, LayoutGrid, PackageOpen, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "@/lib/auth";
 import {
   Bar,
   BarChart,
@@ -22,6 +23,7 @@ import type { AuditSummary, Snapshot } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
 export default function AuditorDashboard() {
+  const { loading: authLoading } = useAuth();
   const [summary, setSummary] = useState<AuditSummary | null>(null);
   const [history, setHistory] = useState<Snapshot[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,9 +46,10 @@ export default function AuditorDashboard() {
     }
   }, []);
 
+  // Wait for auth bootstrap before fetching to avoid spurious 401s
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!authLoading) void load();
+  }, [authLoading, load]);
 
   const chartData = history.map((snapshot) => ({
     day: new Date(snapshot.date).toLocaleDateString("en-GB", { weekday: "short" }),
