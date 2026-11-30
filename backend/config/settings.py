@@ -101,7 +101,11 @@ REST_FRAMEWORK = {
 
 cors_env = os.environ.get("CORS_ALLOWED_ORIGINS")
 if cors_env:
-    CORS_ALLOWED_ORIGINS = [o.strip() for o in cors_env.split(",") if o.strip()]
+    origins = [o.strip() for o in cors_env.split(",") if o.strip()]
+    if "*" in origins:
+        CORS_ALLOW_ALL_ORIGINS = True
+    else:
+        CORS_ALLOWED_ORIGINS = origins
 else:
     CORS_ALLOWED_ORIGINS = [
         "http://localhost:3000",
