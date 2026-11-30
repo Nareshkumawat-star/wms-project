@@ -107,11 +107,9 @@ class Command(BaseCommand):
 
         Pallet.objects.all().delete()
         ActivityLog.objects.filter(action__in=["LOAD", "UNLOAD", "PALLET_CREATED"]).delete()
-        admin = User.objects.filter(username="admin").first()
-        tech = User.objects.filter(username="technician").first()
         for index, (code, product, qty, days_ago) in enumerate(SEED_PALLETS, start=1):
             location = WarehouseLocation.objects.get(code=code)
-            pallet = Pallet.objects.create(
+            Pallet.objects.create(
                 pallet_number=f"PLT-{1000 + index}",
                 barcode=f"89012345{index:04d}",
                 product_name=product,
@@ -120,20 +118,11 @@ class Command(BaseCommand):
                 status=Pallet.Status.LOADED,
                 loaded_at=timezone.now() - timedelta(days=days_ago, hours=2),
             )
-            ActivityLog.objects.create(
-                action=ActivityLog.Action.LOAD,
-                message=f"Pallet {pallet.pallet_number} loaded into {code}",
-                actor=tech or admin,
-                pallet_number=pallet.pallet_number,
-                location_code=code,
-                created_at=pallet.loaded_at,
-            )
 
         for index, (code, product, qty) in enumerate(
             [("A3", "Seasonal Decorations", 120), ("E1", "Bottled Water", 300)], start=90
         ):
-            old_location = WarehouseLocation.objects.get(code=code)
-            pallet = Pallet.objects.create(
+            Pallet.objects.create(
                 pallet_number=f"PLT-{1000 + index}",
                 barcode=f"89012345{index:04d}",
                 product_name=product,
@@ -141,14 +130,6 @@ class Command(BaseCommand):
                 status=Pallet.Status.UNLOADED,
                 loaded_at=timezone.now() - timedelta(days=12),
                 unloaded_at=timezone.now() - timedelta(days=index % 3 + 1),
-            )
-            ActivityLog.objects.create(
-                action=ActivityLog.Action.UNLOAD,
-                message=f"Pallet {pallet.pallet_number} unloaded from {old_location.code}",
-                actor=tech or admin,
-                pallet_number=pallet.pallet_number,
-                location_code=old_location.code,
-                created_at=pallet.unloaded_at,
             )
 
         Shuttle.objects.all().delete()
