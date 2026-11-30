@@ -38,6 +38,7 @@ The readiness probe is accessible at `http://127.0.0.1:8000/health/`.
 | Variable | Description | Default |
 |---|---|---|
 | `SQLITE_PATH` | Explicit path to the SQLite database file for local evaluation. | `<BASE_DIR>/db.sqlite3` |
+| `DATABASE_URL` | PostgreSQL connection URL for hosted deployment (overrides SQLite when set). | - |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated list of allowed host headers. | `*` |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated list of allowed origins. | `http://localhost:3000,http://127.0.0.1:3000` |
 | `DJANGO_SECRET_KEY` | Django secret key. | Developer default |
@@ -63,3 +64,9 @@ The API includes `evaluation.json`:
   "ready_path": "/health/"
 }
 ```
+
+---
+
+## Local vs Hosted Deployment
+- **Local evaluation**: Uses SQLite (`SQLITE_PATH` or `db.sqlite3`), `DJANGO_DEBUG=True`, and Django's `runserver`.
+- **Hosted deployment**: Uses `DATABASE_URL` (PostgreSQL) so state persists across container restarts, `DJANGO_DEBUG=False`, `whitenoise` for static assets, and `gunicorn config.wsgi:application` as the WSGI server.
